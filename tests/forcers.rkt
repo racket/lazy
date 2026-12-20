@@ -42,7 +42,10 @@
      (format "~s" (!! (letrec ([x (box-immutable (~ x))]) x)))
      => "#0=#&#0#"
      (format "~s" (!! (letrec ([x (make-prefab-struct 'foo 1 (~ x))]) x)))
-     => "#0=#s(foo 1 #0#)")))
+     => "#0=#s(foo 1 #0#)"
+     (format "~s" (!! (letrec ([x (make-hash `([awoo . ,(~ x)]))]) x)))
+     => "#0=#hash((awoo . #0#))"
+     )))
 
 (provide forcer-tests)
 (module+ main (forcer-tests))
