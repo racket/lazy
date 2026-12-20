@@ -69,7 +69,6 @@
                 [else (let ([p (make-placeholder #f)]) (hash-set! t x p) p)])))
       ;; deal with only with values that `make-reader-graph' can handle (for
       ;; example, no mpairs) -- otherwise we can get back placeholder values
-      ;; (TODO: hash tables)
       (cond [(pair? x)
              (do-value (cons (loop (car x)) (loop (cdr x))))]
             [(vector? x)
@@ -80,6 +79,8 @@
             [(box? x)
              (do-value ((if (immutable? x) box-immutable box)
                         (loop (unbox x))))]
+            [(hash? x)
+             (do-value (hash-map/copy x (lambda (k v) (values k (loop v)))))]
             [else
              (let ([k (prefab-struct-key x)])
                (if k
